@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SmartIQ Accident Alert App</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right,#dfe9f3,#ffffff);
+            text-align:center;
+            padding:30px;
+        }
+
+        .box{
+            background:linear-gradient(135deg,#e3f2fd,#bbdefb);
+            padding:25px;
+            border-radius:20px;
+            width:380px;
+            margin:auto;
+            box-shadow:0px 0px 20px rgba(0,0,0,0.2);
+        }
+
+        .banner{
+            width:120px;
+            margin-bottom:10px;
+        }
+
+        .roadimg{
+            width:100%;
+            border-radius:15px;
+            margin-top:15px;
+            margin-bottom:15px;
+        }
+
+        input{
+            width:90%;
+            padding:10px;
+            margin-top:10px;
+            border-radius:8px;
+            border:1px solid gray;
+        }
+
+        button{
+            width:95%;
+            padding:12px;
+            margin-top:15px;
+            border:none;
+            border-radius:10px;
+            background-color:#007BFF;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background-color:#0056b3;
+        }
+
+        #status{
+            margin-top:20px;
+            font-weight:bold;
+            color:green;
+        }
+
+        #alertBox{
+            margin-top:20px;
+            background:#ffdddd;
+            color:red;
+            padding:15px;
+            border-radius:10px;
+            display:none;
+            font-weight:bold;
+        }
+
+        #safeBox{
+            margin-top:20px;
+            background:#ddffdd;
+            color:green;
+            padding:15px;
+            border-radius:10px;
+            display:none;
+            font-weight:bold;
+        }
+
+        .footer{
+            margin-top:20px;
+            color:#555;
+            font-size:12px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <img class="banner" src="https://cdn-icons-png.flaticon.com/512/2966/2966486.png">
+
+    <h1>SmartIQ</h1>
+
+    <h3>Accident Emergency Alert System</h3>
+
+    <img class="roadimg" src="https://images.unsplash.com/photo-1502877338535-766e1452684a?q=80&w=1200&auto=format&fit=crop">
+
+    <input type="text" id="name" placeholder="Enter Your Name">
+
+    <input type="text" id="phone" placeholder="Enter Emergency Number">
+
+    <input type="text" id="family" placeholder="Family Contact Number">
+
+    <input type="text" id="hospital" placeholder="Nearest Hospital Name">
+
+    <input type="text" id="ambulance" placeholder="Ambulance Number">
+
+    <br><br>
+
+    <input type="checkbox" id="policy">
+    I Agree to Privacy Policy
+
+    <button onclick="allowPermissions()">
+        Allow Location Permission
+    </button>
+
+    <button onclick="startMonitoring()">
+        Start Monitoring
+    </button>
+
+    <button onclick="safeStatus()">
+        No Accident
+    </button>
+
+    <button onclick="simulateAccident()">
+        Simulate Accident
+    </button>
+
+    <div id="alertBox">
+        🚨 Accident Detected! <br><br>
+        📍 Live Location Shared <br>
+        👨‍👩‍👧 Family Notified <br>
+        🏥 Hospital Alert Sent <br>
+        🚑 Ambulance Requested
+    </div>
+
+    <div id="safeBox">
+        ✅ No Accident Detected.<br>
+        User is Safe.
+    </div>
+
+    <div id="status">
+        Waiting for monitoring...
+    </div>
+
+    <div class="footer">
+        SmartIQ Safety Monitoring System
+    </div>
+
+</div>
+
+<script>
+
+let locationLink = "Location not available";
+
+function allowPermissions(){
+
+    if(document.getElementById("policy").checked == false){
+
+        alert("Please agree to Privacy Policy");
+        return;
+    }
+
+    if(navigator.geolocation){
+
+        navigator.geolocation.getCurrentPosition(
+
+            function(position){
+
+                locationLink =
+                "https://maps.google.com/?q="
+                + position.coords.latitude
+                + ","
+                + position.coords.longitude;
+
+                document.getElementById("status").innerHTML =
+                "✅ Location Permission Granted";
+
+                alert("Location Access Allowed Successfully");
+
+            },
+
+            function(error){
+
+                alert("Location Permission Denied");
+
+            }
+
+        );
+
+    }
+    else{
+
+        alert("Geolocation is not supported in this browser");
+
+    }
+}
+
+function startMonitoring(){
+
+    document.getElementById("alertBox").style.display = "none";
+
+    document.getElementById("safeBox").style.display = "block";
+
+    document.getElementById("status").innerHTML =
+    "🟢 Monitoring Started - No Accident Found";
+}
+
+function safeStatus(){
+
+    document.getElementById("alertBox").style.display = "none";
+
+    document.getElementById("safeBox").style.display = "block";
+
+    document.getElementById("status").innerHTML =
+    "✅ No Accident Happened";
+}
+
+function simulateAccident(){
+
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let family = document.getElementById("family").value;
+    let hospital = document.getElementById("hospital").value;
+    let ambulance = document.getElementById("ambulance").value;
+
+    if(name == ""){
+        alert("Please enter your name");
+        return;
+    }
+
+    if(phone.length != 10){
+        alert("Enter valid 10-digit emergency number");
+        return;
+    }
+
+    document.getElementById("safeBox").style.display = "none";
+
+    document.getElementById("alertBox").style.display = "block";
+
+    document.getElementById("status").innerHTML =
+    "🚨 Emergency Notification Sent";
+
+    let message =
+    "🚨 EMERGENCY ALERT 🚨\n\n" +
+    "Possible accident detected.\n\n" +
+    "Name: " + name + "\n\n" +
+    "Emergency Number: " + phone + "\n\n" +
+    "Family Contact: " + family + "\n\n" +
+    "Hospital: " + hospital + "\n\n" +
+    "Ambulance: " + ambulance + "\n\n" +
+    "Current Location:\n" +
+    locationLink + "\n\n" +
+    "Status: Immediate Assistance Required";
+
+    alert(message);
+
+    console.log(message);
+}
+
+/* Basic phone shake detection */
+
+let lastX = 0;
+let lastY = 0;
+let lastZ = 0;
+
+window.addEventListener("devicemotion", function(event){
+
+    let acc = event.accelerationIncludingGravity;
+
+    if(!acc) return;
+
+    let x = acc.x;
+    let y = acc.y;
+    let z = acc.z;
+
+    let change =
+    Math.abs(x-lastX) +
+    Math.abs(y-lastY) +
+    Math.abs(z-lastZ);
+
+    if(change > 40){
+
+        simulateAccident();
+    }
+
+    lastX = x;
+    lastY = y;
+    lastZ = z;
+
+});
+
+</script>
+
+</body>
+</html>
